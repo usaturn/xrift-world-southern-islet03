@@ -1,7 +1,7 @@
 {
   "name": "@xrift/xrift-world-southern-islet03",
   "version": "0.1.0",
-  "description": "XRift world template for creating WebXR experiences with React Three Fiber and physics simulation",
+  "description": "Coral Cay, a walkable tropical islet for XRift",
   "type": "module",
   "main": "./dist/remoteEntry.js",
   "module": "./dist/remoteEntry.js",
@@ -52,6 +52,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@xrift/world-components": "^0.66.1"
+    "@xrift/world-components": "^0.77.3"
   }
 }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>xrift-world-southern-islet03</title>
+    <title>白波の小島  ·  Coral Cay</title>
     <style>
       * {
         margin: 0;
@@ -19,6 +19,9 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/dev.tsx"></script>
+    <script type="module">
+      // XRift loads remoteEntry.js in production. Keep the VR emulator local.
+      if (import.meta.env.DEV) import("/src/dev.tsx")
+    </script>
   </body>
 </html>
