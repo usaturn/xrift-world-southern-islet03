@@ -10,7 +10,7 @@ npm run typecheck
 node --test scripts/check-report.test.mjs
 rm -rf -- dist
 npm run build
-node --test scripts/world.test.mjs
+node --test scripts/world.test.mjs scripts/surf.test.mjs
 
 report="$(mktemp)"
 trap 'rm -f -- "$report"' EXIT

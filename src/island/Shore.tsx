@@ -1,36 +1,30 @@
-import { useFrame } from '@react-three/fiber'
 import { RigidBody, TrimeshCollider } from '@react-three/rapier'
 import { useEffect, useMemo } from 'react'
 import { MeshStandardMaterial, Vector2 } from 'three'
-import { SUN } from '../constants'
 import { makeRipples } from './ripples'
 import { sky } from './sky'
 import { waterFragment, waterVertex, waves } from './surf'
 import { makeTerrain } from './terrain'
-import { useClouds, useSurface } from './textures'
+import { useSurface } from './textures'
+import { useSkyShader } from './useSkyShader'
 
 function useSurf() {
-  const clouds = useClouds()
+  const { ref, uniforms: skyUniforms } = useSkyShader()
   const uniforms = useMemo(
     () => ({
-      time: { value: 0 },
-      sun: { value: SUN },
-      clouds: { value: clouds },
+      ...skyUniforms,
       ripple: { value: makeRipples() },
     }),
-    [clouds],
+    [skyUniforms],
   )
-  useFrame(({ clock }) => {
-    uniforms.time.value = clock.elapsedTime
-  })
   useEffect(() => () => uniforms.ripple.value.dispose(), [uniforms])
-  return uniforms
+  return { ref, uniforms }
 }
 
 // Keep the stock PBR material's lighting, shadow map, normal and output
 // transforms. Reconstruct the high-water mark at each vertex, so wet sand
 // survives the retreat even at low frame rates and on a visitor's first frame.
-function useBeach(uniforms: ReturnType<typeof useSurf>) {
+function useBeach(uniforms: ReturnType<typeof useSurf>['uniforms']) {
   const { map, normalMap } = useSurface('sand')
   return useMemo(() => {
     const material = new MeshStandardMaterial({
@@ -113,8 +107,8 @@ function useBeach(uniforms: ReturnType<typeof useSurf>) {
 export function Shore() {
   const sand = useMemo(() => makeTerrain(false), [])
   const water = useMemo(() => makeTerrain(true), [])
-  const uniforms = useSurf()
-  const material = useBeach(uniforms)
+  const surf = useSurf()
+  const material = useBeach(surf.uniforms)
   useEffect(
     () => () => {
       sand.dispose()
@@ -134,7 +128,7 @@ export function Shore() {
         <shaderMaterial
           vertexShader={waterVertex}
           fragmentShader={waterFragment}
-          uniforms={uniforms}
+          {...surf}
           transparent
           depthWrite={false}
         />
