@@ -1,9 +1,6 @@
-import { useFrame } from '@react-three/fiber'
-import { useMemo } from 'react'
 import { BackSide } from 'three'
-import { SUN } from '../../constants'
 import { sky } from '../../island/sky'
-import { useClouds } from '../../island/textures'
+import { useSkyShader } from '../../island/useSkyShader'
 
 const vertex = /* glsl */ `
   varying vec3 ray;
@@ -24,25 +21,14 @@ const fragment = /* glsl */ `
 `
 
 export function Skybox() {
-  const clouds = useClouds()
-  const uniforms = useMemo(
-    () => ({
-      clouds: { value: clouds },
-      sun: { value: SUN },
-      time: { value: 0 },
-    }),
-    [clouds],
-  )
-  useFrame(({ clock }) => {
-    uniforms.time.value = clock.elapsedTime
-  })
+  const shader = useSkyShader()
   return (
     <mesh frustumCulled={false} renderOrder={-10}>
       <sphereGeometry args={[1, 48, 32]} />
       <shaderMaterial
         side={BackSide}
         depthWrite={false}
-        uniforms={uniforms}
+        {...shader}
         vertexShader={vertex}
         fragmentShader={fragment}
       />

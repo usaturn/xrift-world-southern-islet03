@@ -1,11 +1,10 @@
-import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import { Color, DoubleSide, Quaternion, Vector2, Vector3 } from 'three'
-import { SUN } from '../constants'
 import { direction, oval, Surfaces, TAU, UP } from './geometry'
 import { sky } from './sky'
 import { height, randomSequence, surfaceNormal } from './terrain'
-import { useClouds, useSurface } from './textures'
+import { useSurface } from './textures'
+import { useSkyShader } from './useSkyShader'
 
 const { sin, cos } = Math
 
@@ -135,18 +134,7 @@ const glassFragment = /* glsl */ `
 `
 
 function Bottle({ x, z, angle }: { x: number; z: number; angle: number }) {
-  const clouds = useClouds()
-  const uniforms = useMemo(
-    () => ({
-      clouds: { value: clouds },
-      time: { value: 0 },
-      sun: { value: SUN },
-    }),
-    [clouds],
-  )
-  useFrame(({ clock }) => {
-    uniforms.time.value = clock.elapsedTime
-  })
+  const shader = useSkyShader()
   const tilt = new Quaternion().setFromUnitVectors(UP, surfaceNormal(x, z))
   return (
     <group position={[x, height(x, z), z]} quaternion={tilt}>
@@ -160,7 +148,7 @@ function Bottle({ x, z, angle }: { x: number; z: number; angle: number }) {
               depthWrite={false}
               vertexShader={glassVertex}
               fragmentShader={glassFragment}
-              uniforms={uniforms}
+              {...shader}
             />
           </mesh>
           <mesh position-y={0.302}>
