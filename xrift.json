@@ -1,8 +1,8 @@
 {
   "world": {
     "distDir": "./dist",
-    "title": "白波の小島  ·  Coral Cay",
-    "description": "白い積雲の下、潮が引くたびに砂の色が変わる小さな南の島。ヤシの木陰から波打ち際まで歩いて、蟹や貝殻を探してみてください。",
+    "title": "AI Slop 南の小島 GPT-6.3-Astra",
+    "description": "白い積雲の下、波が引くたびに砂の色が変わる小さな南の島。ヤシの木陰から波打ち際まで歩いて、蟹や貝殻を探してみてください。\n\nGitHub\nhttps://github.com/usaturn/xrift-world-southern-islet03",
     "thumbnailPath": "thumbnail.png",
     "buildCommand": "npm run build",
     "ignore": [

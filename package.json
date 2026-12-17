@@ -1,7 +1,7 @@
 {
   "name": "@xrift/xrift-world-southern-islet03",
   "version": "0.1.0",
-  "description": "Coral Cay, a walkable tropical islet for XRift",
+  "description": "AI Slop 南の小島 GPT-6.3-Astra — XRift で歩いて回れる南の小島",
   "type": "module",
   "main": "./dist/remoteEntry.js",
   "module": "./dist/remoteEntry.js",
